@@ -21,6 +21,7 @@ See:
 - [Porting plan](docs/PORTING_PLAN.md)
 - [Rust Gaming Eclipse integration contract](docs/RUST-GAMING-ECLIPSE.md)
 - [Iroh multiplayer study: online and LAN](docs/IROH-MULTIPLAYER-STUDY.md)
+- [3D physics broad-phase proposal: Dense CSR and generation-stamped grids](docs/PHYSICS-BROADPHASE-PROPOSAL.md)
 
 ## Development
 

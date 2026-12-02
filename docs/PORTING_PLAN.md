@@ -79,6 +79,8 @@ Port login, server/channel selection, lobby screens and state, room flow, loadou
 
 Only after the required platforms are chosen, port scene loading, character animation, weapons, collision, lighting, audio, caching and platform integration. This stage needs its own renderer/physics decision and fidelity checklist.
 
+A proposed 3D broad-phase layout is documented in [PHYSICS-BROADPHASE-PROPOSAL.md](PHYSICS-BROADPHASE-PROPOSAL.md). It recommends Dense CSR for normal-sized bounded maps and generation-stamped direct-address buckets for larger bounded maps, with a linear fallback for tiny workloads and a sparse/hierarchical fallback when dense headers exceed the memory budget. This is an RFC only: no physics backend, spatial-index crate, runtime threshold, or dependency has been selected. In particular, evaluate the chosen backend's existing broad phase before introducing a parallel one.
+
 ## Rust Gaming Eclipse relationship
 
 PointBlankRust is an independent, demanding 3D/FPS consumer in the wider Rust Gaming Eclipse strategy. It is not one of the three foundational repositories and must not be merged into a shared workspace with them.
@@ -96,6 +98,7 @@ See [RUST-GAMING-ECLIPSE.md](RUST-GAMING-ECLIPSE.md) for dependency direction, F
 
 - Is the final client a native desktop app, a browser/WASM app or both?
 - Which rendering and physics backend best fits those targets?
+- Should future client-side spatial queries use Dense CSR on normal bounded maps and generation-stamped buckets on larger bounded maps, or does the selected physics backend already provide the better broad phase? See [PHYSICS-BROADPHASE-PROPOSAL.md](PHYSICS-BROADPHASE-PROPOSAL.md); its 3D thresholds require independent measurement.
 - Should WebRTC remain the match transport, or is a native transport also required? See [Iroh multiplayer study](IROH-MULTIPLAYER-STUDY.md) for the native Iroh/LAN evaluation; the transport decision remains open until the prototype and benchmarks pass.
 - Which parts of the existing data/config pipeline should remain external tools versus become Rust-native?
 - Which target profile should be the first end-to-end 3D validation target?
